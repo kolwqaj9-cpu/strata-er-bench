@@ -1,0 +1,11 @@
+{
+ "\nINSTALL httpfs": 0,
+ "LOAD httpfs": 0,
+ "SELECT count(*) AS rows, count(DISTINCT jurisdicti": 1,
+ "SELECT jurisdiction, count(*) AS entities, round(a": 12,
+ "SELECT entity_norm_sha256, jurisdiction, hit_dimen": 20,
+ "SELECT jurisdiction, count(*) AS n\nFROM read_parqu": 3,
+ "SELECT instant_unlock_url\nFROM read_parquet('https": 1,
+ "ATTACH 'strata_vault_eval_sample.duckdb' AS vault ": 0,
+ "SELECT sku_id, full_production_rows, sample_rows_i": 10
+}
