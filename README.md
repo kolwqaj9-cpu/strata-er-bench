@@ -4,8 +4,9 @@
 Pure commercial legal persons, zero natural-person PII, built from public registries (UK Companies House
 5,692,256-row snapshot + Environment Agency waste-carrier / permitting / enforcement extracts).
 
-> **Production access:** full lake, MCP endpoint and `$29` single-entity verification pack →
-> **https://determinationdata.com/checkout/mor?sku=DD-ICE29-VERIFY&src=er_bench** &nbsp;|&nbsp; **https://mcprush.com**
+> **Production access:** full 2.006M-entity lake → **https://determinationdata.com/?src=er_bench** &nbsp;|&nbsp;
+> `$29` single-entity verification pack → **https://determinationdata.com/checkout/mor?sku=DD-ICE29-VERIFY&src=er_bench** &nbsp;|&nbsp;
+> MCP endpoint → **https://mcprush.com**
 
 ## Why this benchmark exists
 
@@ -74,8 +75,10 @@ for the full matrix.
 
 ## Citation
 
-See `CITATION.bib`. Archived at `shjkv/strata-er-bench` (Hugging Face) and `shjkv/strata-er-bench` (GitHub);
-Zenodo DOI to be appended on deposit.
+See `CITATION.bib`. Public mirrors: GitHub `https://github.com/kolwqaj9-cpu/strata-er-bench` and Hugging Face
+`https://huggingface.co/datasets/shjkv/statutory-desk-public-reference/tree/main/strata-er-bench`
+(the standalone `shjkv/strata-er-bench` dataset repo is queued behind the Hugging Face 300-repo/day creation
+quota; the identical files are live in the `strata-er-bench/` folder above). Zenodo DOI to be appended on deposit.
 
 ## Licence
 
