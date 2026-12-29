@@ -1,0 +1,83 @@
+# STRATA-ER-Bench v1 — 1,500 hard cross-registry legal-entity resolution pairs
+
+**A 0.1% open evaluation slice of the Strata Data 2.006M-entity cross-border statutory lakehouse.**
+Pure commercial legal persons, zero natural-person PII, built from public registries (UK Companies House
+5,692,256-row snapshot + Environment Agency waste-carrier / permitting / enforcement extracts).
+
+> **Production access:** full lake, MCP endpoint and `$29` single-entity verification pack →
+> **https://determinationdata.com/checkout/mor?sku=DD-ICE29-VERIFY&src=er_bench** &nbsp;|&nbsp; **https://mcprush.com**
+
+## Why this benchmark exists
+
+Most entity-resolution benchmarks use clean names and intact identifiers. Real cross-registry work fails on
+four mundane defects that this set reproduces:
+
+| `pair_type` | n | label 1 | label 0 | What it tests |
+|---|---:|---:|---:|---|
+| `leading_zero_id` | 300 | 250 | 50 | registry IDs that differ only by leading zeros / prefix case (`01442848` vs `1442848`, `SC012345` vs `sc12345`), plus identical-name collisions as hard negatives |
+| `renamed_shell` | 300 | 250 | 50 | the same legal person under a pre-rename name (post-enforcement shells), plus shared-first-token negatives |
+| `same_address_chameleon` | 300 | 0 | 300 | different companies at the same registered office with overlapping name tokens (formation-agent clusters) — must **not** be merged |
+| `cross_border_suffix` | 300 | 300 | 0 | overseas legal entities whose name differs by suffix convention (`LIMITED` / `LTD` / `INC.` / `GMBH` / spacing) |
+| `hard_negative` | 300 | 0 | 300 | same distinctive name token at a different address, distinct legal entity |
+
+Total: **1,500 pairs · 800 positives · 700 negatives**.
+
+## Files
+
+| File | Description |
+|---|---|
+| `pairs_test.parquet` | the 1,500 pairs (schema below) |
+| `evaluate_er_agent.py` | one-command scorer (built-in baselines + `--agent-cmd` / HTTP-style JSONL contract) |
+| `baseline_scores.json` | scores of the two shipped baselines |
+| `build_strata_er_bench.py` | deterministic generator (documented SQL/pandas steps) |
+| `BENCH_STATS.json` | counts, hashes, provenance |
+| `CITATION.bib` | BibTeX entry |
+
+### Schema (`pairs_test.parquet`)
+
+`pair_id, pair_type, label, difficulty, left_id, left_name, left_address, left_postcode, left_jurisdiction, left_source, right_id, right_name, right_address, right_postcode, right_jurisdiction, right_source, note`
+
+`label = 1` means both sides denote the same legal person. Identifiers are real Companies House company
+numbers (public record); `note` explains the provenance of each pair; `note` is **not** given to agents.
+
+## Quick start
+
+```bash
+pip install pandas pyarrow
+python evaluate_er_agent.py                       # runs the two built-in baselines
+python evaluate_er_agent.py --agent-cmd "python my_agent.py" --out my_results.json
+```
+
+Your agent reads JSONL on stdin (`pair_id, left_*, right_*` only — no label, no pair_type) and writes JSONL
+`{"pair_id": "...", "match": 0|1}` on stdout.
+
+## Baseline scores (reproducible)
+
+| Baseline | Accuracy | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| `naive_exact_id` (exact string identifier equality) | 0.5440 | 1.0000 | 0.1450 | 0.2533 |
+| `heuristic_norm_id_name` (zero-strip ID + suffix-normalised name similarity + postcode) | 0.8047 | 0.9122 | 0.7013 | 0.7929 |
+
+Per-type accuracy of the naive baseline collapses on `renamed_shell` (0.1667, 0/250 positives found) and on
+`cross_border_suffix` (0.0); on `leading_zero_id` it only recovers 116/250 because the exact identifier join
+returns **zero** for the zero-stripped variants; the heuristic closes ID drift but still
+misses renamed shells (recall 11/250) — that gap is the point of the benchmark. See `baseline_scores.json`
+for the full matrix.
+
+## Intended use and limits
+
+- Evaluation only. Do not train on `pairs_test.parquet` and then report it as held-out.
+- All records are commercial legal persons (companies). No director, shareholder or sole-trader data.
+- A negative pair means "distinct company numbers", not "unrelated businesses".
+- Constructed surface variants (`variant_name`) are deterministic transformations of registered names, not
+  third-party records; the `note` field says so per row.
+
+## Citation
+
+See `CITATION.bib`. Archived at `shjkv/strata-er-bench` (Hugging Face) and `shjkv/strata-er-bench` (GitHub);
+Zenodo DOI to be appended on deposit.
+
+## Licence
+
+CC0 1.0 for the derived statistics; source registries retain their own terms (Companies House OGL v3.0,
+Environment Agency Open Government Licence v3.0).
