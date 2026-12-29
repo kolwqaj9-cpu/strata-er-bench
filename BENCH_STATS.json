@@ -1,0 +1,53 @@
+{
+  "schema": "STRATA_ER_BENCH_V1",
+  "built_at_local": "2026-12-29 09:33:27",
+  "pairs": 1500,
+  "positives": 800,
+  "negatives": 700,
+  "difficulty": {
+    "hard": 880,
+    "medium": 454,
+    "easy": 166
+  },
+  "pair_types": [
+    {
+      "pair_type": "cross_border_suffix",
+      "label": 1,
+      "n": 300
+    },
+    {
+      "pair_type": "hard_negative",
+      "label": 0,
+      "n": 300
+    },
+    {
+      "pair_type": "leading_zero_id",
+      "label": 0,
+      "n": 50
+    },
+    {
+      "pair_type": "leading_zero_id",
+      "label": 1,
+      "n": 250
+    },
+    {
+      "pair_type": "renamed_shell",
+      "label": 0,
+      "n": 50
+    },
+    {
+      "pair_type": "renamed_shell",
+      "label": 1,
+      "n": 250
+    },
+    {
+      "pair_type": "same_address_chameleon",
+      "label": 0,
+      "n": 300
+    }
+  ],
+  "source_db": "K:/STRATA_UK_WASTE_FORGE_20261228/db/uk_waste_forge.duckdb (entity_master 127,661 rows; CH 5,692,256)",
+  "pii": "zero natural-person records; legal entities only",
+  "determinism": "numpy default_rng(20261229) / pandas random_state fixed",
+  "sha256_pairs_test_parquet": "3851ae456c163abcf3a417735aa5372efa1cdaaf6eb58e797b9c6513090d3845"
+}
