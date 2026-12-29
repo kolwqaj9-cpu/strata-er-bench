@@ -1,0 +1,113 @@
+{
+  "bench": "STRATA-ER-Bench v1",
+  "pairs": 1500,
+  "generated_at": "2026-12-29 09:33:47",
+  "baselines": {
+    "naive_exact_id": {
+      "n": 1500,
+      "accuracy": 0.544,
+      "precision": 1.0,
+      "recall": 0.145,
+      "f1": 0.2533,
+      "tp": 116,
+      "fp": 0,
+      "fn": 684,
+      "tn": 700,
+      "per_type": {
+        "cross_border_suffix": {
+          "n": 300,
+          "accuracy": 0.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 300,
+          "tn": 0
+        },
+        "hard_negative": {
+          "n": 300,
+          "accuracy": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 300
+        },
+        "leading_zero_id": {
+          "n": 300,
+          "accuracy": 0.5533,
+          "tp": 116,
+          "fp": 0,
+          "fn": 134,
+          "tn": 50
+        },
+        "renamed_shell": {
+          "n": 300,
+          "accuracy": 0.1667,
+          "tp": 0,
+          "fp": 0,
+          "fn": 250,
+          "tn": 50
+        },
+        "same_address_chameleon": {
+          "n": 300,
+          "accuracy": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 300
+        }
+      }
+    },
+    "heuristic_norm_id_name": {
+      "n": 1500,
+      "accuracy": 0.8047,
+      "precision": 0.9122,
+      "recall": 0.7013,
+      "f1": 0.7929,
+      "tp": 561,
+      "fp": 54,
+      "fn": 239,
+      "tn": 646,
+      "per_type": {
+        "cross_border_suffix": {
+          "n": 300,
+          "accuracy": 1.0,
+          "tp": 300,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0
+        },
+        "hard_negative": {
+          "n": 300,
+          "accuracy": 1.0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 300
+        },
+        "leading_zero_id": {
+          "n": 300,
+          "accuracy": 0.8333,
+          "tp": 250,
+          "fp": 50,
+          "fn": 0,
+          "tn": 0
+        },
+        "renamed_shell": {
+          "n": 300,
+          "accuracy": 0.2033,
+          "tp": 11,
+          "fp": 0,
+          "fn": 239,
+          "tn": 50
+        },
+        "same_address_chameleon": {
+          "n": 300,
+          "accuracy": 0.9867,
+          "tp": 0,
+          "fp": 4,
+          "fn": 0,
+          "tn": 296
+        }
+      }
+    }
+  }
+}
