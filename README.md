@@ -1,5 +1,14 @@
 # STRATA-ER-Bench v1 — 1,500 hard cross-registry legal-entity resolution pairs
 
+<!-- WHOP_INSTANT_CARD_START -->
+> **⚡ Instant Card Checkout (Stripe / Apple Pay via Whop)** — self-serve, no sales call:
+> - **$29 DD-SINGLE-EVIDENCE-29 — Statutory Risk Single Evidence Record:** https://whop.com/determinationdata-com/dd-single-evidence-29-statutory-risk-single-evidence-record
+> - **$149 DD-PROP-TAX-COHORT-COMPS-149 — Commercial Property Tax Cohort Comps:** https://whop.com/determinationdata-com/dd-prop-tax-cohort-comps-149-commercial-property-tax-cohort-comps
+>
+> Non-FCRA public-registry data product; objective factual reconciliation only, not legal, tax, or licensed appraisal advice. Determination Data is a data product of Strata Data LLC.
+<!-- WHOP_INSTANT_CARD_END -->
+
+
 **A 0.1% open evaluation slice of the Strata Data 2.006M-entity cross-border statutory lakehouse.**
 Pure commercial legal persons, zero natural-person PII, built from public registries (UK Companies House
 5,692,256-row snapshot + Environment Agency waste-carrier / permitting / enforcement extracts).
