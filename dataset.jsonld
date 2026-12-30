@@ -1,0 +1,35 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "STRATA-ER-Bench v1: 1,500 hard cross-registry legal-entity resolution pairs",
+  "alternateName": "strata-er-bench",
+  "description": "STRATA-ER-Bench v1: 1,500 hard cross-registry legal-entity resolution pairs",
+  "url": "https://kolwqaj9-cpu.github.io/strata-er-bench/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "Strata Data LLC",
+    "url": "https://determinationdata.com"
+  },
+  "variableMeasured": [
+    "pair_id",
+    "entity_a",
+    "entity_b",
+    "label",
+    "hard_negative_type"
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "price": "29",
+      "priceCurrency": "USD",
+      "url": "https://whop.com/determinationdata-com/dd-single-evidence-29-statutory-risk-single-evidence-record"
+    },
+    {
+      "@type": "Offer",
+      "price": "149",
+      "priceCurrency": "USD",
+      "url": "https://whop.com/determinationdata-com/dd-prop-tax-cohort-comps-149-commercial-property-tax-cohort-comps"
+    }
+  ]
+}
